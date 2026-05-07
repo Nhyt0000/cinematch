@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+
+<!-- ===================== QUIZ ===================== -->
+<div id="quiz-overlay" style="display:none;"></div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="app" style="display:none;">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">Cine<em>Match</em></div>
+    </div>
+    <div class="nav-center search-wrap">
+      <input type="text" id="search-input" placeholder="Search movies & shows...">
+      <div id="search-results"></div>
+    </div>
+    <div class="nav-right">
+      <button class="btn-ghost" id="redo-quiz">⟳ Redo quiz</button>
+    </div>
+  </header>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">Genre</span>
+      <button class="filter-btn" data-group="genre" data-val="action">Action</button>
+      <button class="filter-btn" data-group="genre" data-val="comedy">Comedy</button>
+      <button class="filter-btn" data-group="genre" data-val="horror">Horror</button>
+      <button class="filter-btn" data-group="genre" data-val="romance">Romance</button>
+      <button class="filter-btn" data-group="genre" data-val="scifi">Sci-Fi</button>
+      <button class="filter-btn" data-group="genre" data-val="thriller">Thriller</button>
+      <button class="filter-btn" data-group="genre" data-val="drama">Drama</button>
+      <button class="filter-btn" data-group="genre" data-val="crime">Crime</button>
+      <button class="filter-btn" data-group="genre" data-val="animation">Animation</button>
+      <button class="filter-btn" data-group="genre" data-val="documentary">Documentary</button>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group">
+      <span class="filter-label">Type</span>
+      <button class="filter-btn" data-group="type" data-val="movie">Movies</button>
+      <button class="filter-btn" data-group="type" data-val="tv">TV Shows</button>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group">
+      <span class="filter-label">Era</span>
+      <button class="filter-btn" data-group="era" data-val="new">Recent</button>
+      <button class="filter-btn" data-group="era" data-val="any">Any</button>
+      <button class="filter-btn" data-group="era" data-val="classic">Classic</button>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group">
+      <span class="filter-label">Rating</span>
+      <button class="filter-btn" data-group="rating" data-val="top">Top rated</button>
+      <button class="filter-btn" data-group="rating" data-val="any">All</button>
+    </div>
+    <div class="filter-divider"></div>
+    <div class="filter-group">
+      <span class="filter-label">Language</span>
+      <button class="filter-btn" data-group="language" data-val="any">Any</button>
+      <button class="filter-btn" data-group="language" data-val="en">🇬🇧 English</button>
+      <button class="filter-btn" data-group="language" data-val="fr">🇫🇷 Français</button>
+      <button class="filter-btn" data-group="language" data-val="es">🇪🇸 Español</button>
+      <button class="filter-btn" data-group="language" data-val="de">🇩🇪 Deutsch</button>
+      <button class="filter-btn" data-group="language" data-val="ja">🇯🇵 Japanese</button>
+      <button class="filter-btn" data-group="language" data-val="ko">🇰🇷 Korean</button>
+    </div>
+  </div>
+
+  <!-- LANGUAGE PICKER -->
+  <div class="lang-hero" id="lang-hero">
+    <p class="lang-hero-title">🌍 Browse by original language</p>
+    <div class="lang-hero-btns">
+      <button class="lang-hero-btn active" data-lang="any">🎬 All</button>
+      <button class="lang-hero-btn" data-lang="fr">🇫🇷 French</button>
+      <button class="lang-hero-btn" data-lang="en">🇬🇧 English</button>
+      <button class="lang-hero-btn" data-lang="es">🇪🇸 Spanish</button>
+      <button class="lang-hero-btn" data-lang="de">🇩🇪 German</button>
+      <button class="lang-hero-btn" data-lang="it">🇮🇹 Italian</button>
+      <button class="lang-hero-btn" data-lang="ja">🇯🇵 Japanese</button>
+      <button class="lang-hero-btn" data-lang="ko">🇰🇷 Korean</button>
+      <button class="lang-hero-btn" data-lang="hi">🇮🇳 Hindi</button>
+      <button class="lang-hero-btn" data-lang="pt">🇧🇷 Portuguese</button>
+      <button class="lang-hero-btn" data-lang="zh">🇨🇳 Chinese</button>
+      <button class="lang-hero-btn" data-lang="ar">🇸🇦 Arabic</button>
+    </div>
+    <p class="lang-hero-note" id="lang-note">Showing all languages · select one to filter orignal language films</p>
+  </div>
+
+  <!-- CONTENT -->
+  <main class="content">
+    <section id="results-section" class="section"></section>
+    <section id="trending-section" class="section"></section>
+    <section id="favs-section" class="section"></section>
+  </main>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" style="display:none;"></div>
+
+<!-- SCRIPTS -->
+<script src="storage.js"></script>
+<script src="api.js"></script>
+<script src="quiz.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
